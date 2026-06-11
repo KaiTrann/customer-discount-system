@@ -7,17 +7,14 @@ DISCOUNT_RATE = 0.1
 
 # Hàm tính tỷ lệ giảm giá
 # previous_total: tổng giá trị mua hàng trước đó trong năm
-# current_order: giá trị đơn hàng hiện tại, mặc định là 0 nếu không truyền vào
+# current_order: giá trị đơn hàng hiện tại
 def calculate_discount(previous_total, current_order=0):
 
-    # Tính tổng giá trị mua hàng sau khi cộng thêm đơn hàng hiện tại
-    total_purchase = previous_total + current_order
+    # Kiểm tra điều kiện tổng tiền mua hàng để được giảm giá
+    if previous_total >= MIN_TOTAL_FOR_DISCOUNT:
 
-    # Nếu tổng giá trị mua hàng đạt từ 50 triệu trở lên
-    if total_purchase >= MIN_TOTAL_FOR_DISCOUNT:
-
-        # Trả về tỷ lệ giảm giá 10%
+        # Nếu thỏa mãn điều kiện thì trả về tỷ lệ giảm giá 10%
         return DISCOUNT_RATE
 
-    # Nếu chưa đạt 50 triệu thì không được giảm giá
+    # Nếu chưa thỏa mãn điều kiện thì không được giảm giá
     return 0
