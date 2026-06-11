@@ -18,3 +18,26 @@ def calculate_discount(previous_total, current_order=0):
 
     # Nếu chưa thỏa mãn điều kiện thì không được giảm giá
     return 0
+
+test_cases = [
+    ("TC01", 60_000_000, 2_000_000, 0.1),
+    ("TC02", 30_000_000, 2_000_000, 0),
+    ("TC03", 49_000_000, 2_000_000, 0.1),
+]
+
+
+for tc, previous_total, current_order, expected in test_cases:
+    actual = calculate_discount(previous_total, current_order)
+
+    if actual == expected:
+        status = "PASS"
+    else:
+        status = "FAIL"
+
+    print("--------------------------------")
+    print(f"{tc}")
+    print(f"Tong mua truoc day: {previous_total}")
+    print(f"Don hang moi: {current_order}")
+    print(f"Expected: {expected}")
+    print(f"Actual: {actual}")
+    print(f"Status: {status}")
